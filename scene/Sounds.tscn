@@ -1,0 +1,85 @@
+[gd_scene format=3 uid="uid://ces2s5i0euttm"]
+
+[ext_resource type="PackedScene" uid="uid://bwsul1ov7gxie" path="res://scene/World.tscn" id="1_lg3jd"]
+[ext_resource type="Script" uid="uid://du7mwyiy35exv" path="res://script/sounds.gd" id="1_y4pp0"]
+[ext_resource type="Texture2D" uid="uid://bourfjyj1xa1g" path="res://art/QuitButtom.png" id="2_fp751"]
+[ext_resource type="Texture2D" uid="uid://ct67qukm7m2x" path="res://art/QuitButtomPress.png" id="3_y4pp0"]
+
+[node name="Sounds" type="Control" unique_id=1571748640]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_y4pp0")
+
+[node name="World" parent="." unique_id=579187922 instance=ExtResource("1_lg3jd")]
+z_index = -10
+layout_mode = 1
+
+[node name="Title" type="Label" parent="." unique_id=1576771711]
+layout_mode = 1
+offset_left = 71.0
+offset_top = 45.0
+offset_right = 1625.0
+offset_bottom = 229.0
+theme_override_font_sizes/font_size = 128
+text = "设置音量"
+
+[node name="backmusic" type="HSlider" parent="." unique_id=538197258]
+z_index = 100
+layout_mode = 0
+offset_left = 240.0
+offset_top = 280.0
+offset_right = 870.0
+offset_bottom = 380.0
+value = 50.0
+
+[node name="SubTitle" type="Label" parent="backmusic" unique_id=559152555]
+layout_mode = 0
+offset_left = -150.0
+offset_top = 17.0
+offset_right = 39.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 48
+text = "音乐"
+
+[node name="keyboard" type="HSlider" parent="." unique_id=543863755]
+z_index = 100
+layout_mode = 1
+offset_left = 240.0
+offset_top = 400.0
+offset_right = 870.0
+offset_bottom = 500.0
+value = 50.0
+
+[node name="SubTitle" type="Label" parent="keyboard" unique_id=335613967]
+layout_mode = 0
+offset_left = -150.0
+offset_top = 17.0
+offset_right = 39.0
+offset_bottom = 85.0
+theme_override_font_sizes/font_size = 48
+text = "音效"
+
+[node name="QuitButton" type="TextureButton" parent="." unique_id=1078506313]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -228.0
+offset_top = -231.0
+offset_right = -212.0
+offset_bottom = -215.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(12, 12)
+texture_normal = ExtResource("2_fp751")
+texture_pressed = ExtResource("3_y4pp0")
+
+[connection signal="drag_ended" from="backmusic" to="." method="_on_backmusic_drag_ended"]
+[connection signal="drag_ended" from="keyboard" to="." method="_on_keyboard_drag_ended"]
+[connection signal="button_up" from="QuitButton" to="." method="_on_quit_button_button_up"]
