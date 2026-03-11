@@ -1,2 +1,5 @@
 # TypingWorld
-A mini typing game with highly customizable.
+typingworld是一款打字游戏。
+游戏拥有默认模式和快打模式，区别在于快打模式拥有时间限制。  
+打出的句子默认由程序生成，也可以使用自定义句子。  
+本作的亮点在于高度自定义的功能。参照`costom_tutorial.md`来配置。
